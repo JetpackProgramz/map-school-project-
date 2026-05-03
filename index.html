@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Philippines Tourist Map</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      text-align: center;
+    }
+
+    h2 {
+      margin: 10px;
+    }
+
+    #map {
+      height: 600px;
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+
+<h2>Interactive Philippines Tourist Map</h2>
+<div id="map"></div>
+
+<!-- Leaflet JS -->
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<script>
+  // Create map (focused on Philippines with looping effect)
+  var map = L.map('map', {
+    center: [12.8797, 121.7740],
+    zoom: 6,
+    minZoom: 5,
+    maxZoom: 10,
+    maxBounds: [
+      [4.5, 115],
+      [21.5, 127]
+    ],
+    maxBoundsViscosity: 1.0,
+    worldCopyJump: true
+  });
+
+  // Map tiles
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    noWrap: false
+  }).addTo(map);
+
+  // Tourist locations
+  var locations = [
+    ["Manila (Intramuros)", 14.5995, 120.9842,
+    "The historic heart of Manila filled with Spanish-era buildings. You can explore old forts and churches. A great place to learn about Philippine history."],
+
+    ["Boracay", 11.9674, 121.9248,
+    "A world-famous island known for its soft white sand beaches. It’s popular for swimming and sunsets. Many tourists visit for relaxation and nightlife."],
+
+    ["Bohol (Chocolate Hills)", 9.8500, 124.1435,
+    "A unique landscape of over 1,000 small hills. They turn brown in the dry season, giving them their name. It’s one of the Philippines’ most famous natural sights."],
+
+    ["Cebu", 10.3157, 123.8854,
+    "A busy island with a mix of city life and nature. You can visit waterfalls, beaches, and historical landmarks. It’s a major tourist hub."],
+
+    ["Banaue Rice Terraces", 16.9190, 121.0563,
+    "Ancient rice terraces carved into the mountains. They were built by hand over 2,000 years ago. Still used by local farmers today."],
+
+    ["Siargao", 9.8482, 126.0458,
+    "Known as the surfing capital of the Philippines. It has beautiful lagoons and palm tree roads. A peaceful island with a relaxed vibe."],
+
+    ["Mayon Volcano", 13.2570, 123.6857,
+    "A perfectly shaped active volcano. It’s famous for its symmetrical cone. Visitors come for views and photography."]
+  ];
+
+  // Add markers
+  locations.forEach(function(loc) {
+    L.marker([loc[1], loc[2]])
+      .addTo(map)
+      .bindPopup("<b>" + loc[0] + "</b><br>" + loc[3]);
+  });
+
+</script>
+
+</body>
+</html>
